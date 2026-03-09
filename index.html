@@ -2,76 +2,96 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Gerador A4 Uniforme</title>
+    <title>Gerador A4 para Recorte</title>
     <style>
-        /* Reset para impressão */
-        body { margin: 0; padding: 0; font-family: "Arial Black", Gadget, sans-serif; }
-        
+        /* Define o tamanho da página A4 e remove margens do navegador */
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            /* Fontes "Blocky" são melhores para recorte */
+            font-family: "Arial Black", Gadget, sans-serif; 
+            background-color: #f0f0f0;
+        }
+
         .pagina {
+            background: white;
             display: flex;
             justify-content: center;
             align-items: center;
+            /* Mantém a proporção exata do A4 */
             height: 100vh;
             width: 100vw;
-            font-size: 85vh; /* Tamanho gigante baseado na altura da folha */
-            page-break-after: always; /* Força nova página no PDF */
+            page-break-after: always;
+            overflow: hidden;
+        }
+
+        .caractere {
+            /* Tamanho fixo para garantir uniformidade entre letras e números */
+            font-size: 75vh; 
+            line-height: 1;
             text-align: center;
+            display: block;
+            /* Garante que o caractere ocupe um bloco uniforme */
+            width: 100%;
         }
 
-        /* Configurações específicas de impressão */
+        /* Configurações de Impressão */
         @media print {
-            body { width: 210mm; height: 297mm; }
-            .pagina { 
-                height: 297mm; 
-                width: 210mm; 
-                border: none;
-                margin: 0;
+            body { background: none; }
+            .no-print { display: none; }
+            .pagina {
+                height: 297mm;
+                width: 210mm;
             }
-            .no-print { display: none; } /* Esconde o botão na hora de imprimir */
         }
 
-        /* Botão flutuante para facilitar */
         .no-print {
             position: fixed;
             top: 20px;
             right: 20px;
-            padding: 15px 25px;
-            background: #007bff;
+            z-index: 100;
+            padding: 15px 30px;
+            background: #27ae60;
             color: white;
             border: none;
-            border-radius: 5px;
+            border-radius: 8px;
             cursor: pointer;
-            font-size: 16px;
-            font-family: sans-serif;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
     </style>
 </head>
 <body>
 
-    <button class="no-print" onclick="window.print()">Gerar PDF / Imprimir</button>
+    <button class="no-print" onclick="window.print()">GERAR PDF PARA RECORTE</button>
 
     <div id="conteudo">
-        <div class="pagina">0</div>
-        <div class="pagina">1</div>
-        <div class="pagina">2</div>
-        <div class="pagina">3</div>
-        <div class="pagina">4</div>
-        <div class="pagina">5</div>
-        <div class="pagina">6</div>
-        <div class="pagina">7</div>
-        <div class="pagina">8</div>
-        <div class="pagina">9</div>
+        <div class="pagina"><span class="caractere">0</span></div>
+        <div class="pagina"><span class="caractere">1</span></div>
+        <div class="pagina"><span class="caractere">2</span></div>
+        <div class="pagina"><span class="caractere">3</span></div>
+        <div class="pagina"><span class="caractere">4</span></div>
+        <div class="pagina"><span class="caractere">5</span></div>
+        <div class="pagina"><span class="caractere">6</span></div>
+        <div class="pagina"><span class="caractere">7</span></div>
+        <div class="pagina"><span class="caractere">8</span></div>
+        <div class="pagina"><span class="caractere">9</span></div>
         
-        <div class="pagina">A</div>
-        <div class="pagina">B</div>
-        <div class="pagina">J</div>
-        <div class="pagina">G</div>
-        <div class="pagina">H</div>
-        <div class="pagina">D</div>
-        <div class="pagina">E</div>
-        <div class="pagina">C</div>
-        <div class="pagina">F</div>
-        <div class="pagina">I</div>
+        <div class="pagina"><span class="caractere">A</span></div>
+        <div class="pagina"><span class="caractere">B</span></div>
+        <div class="pagina"><span class="caractere">J</span></div>
+        <div class="pagina"><span class="caractere">G</span></div>
+        <div class="pagina"><span class="caractere">H</span></div>
+        <div class="pagina"><span class="caractere">D</span></div>
+        <div class="pagina"><span class="caractere">E</span></div>
+        <div class="pagina"><span class="caractere">C</span></div>
+        <div class="pagina"><span class="caractere">F</span></div>
+        <div class="pagina"><span class="caractere">I</span></div>
     </div>
 
 </body>
